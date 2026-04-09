@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora — Catalog</title>
+  <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="aurora-styles.css" />
+</head>
+<body class="theme-catalog">
+  <header class="nav solid">
+    <a href="aurora-index.html" class="brand hover-float">
+      <span class="mark">A</span><span class="name">Aurora Boutique</span>
+    </a>
+    <nav class="links">
+      <a href="aurora-index.html#about" class="link-underline">About</a>
+      <a href="aurora-catalog.html" aria-current="page" class="link-underline">Catalog</a>
+    </nav>
+  </header>
+
+  <main class="catalog section">
+    <div class="wrap">
+      <header class="catalog-head fade-up">
+        <h1>Catalog</h1>
+        <form class="filters" onsubmit="event.preventDefault()">
+          <select class="control focus-float">
+            <option>All</option>
+            <option>Womenswear</option>
+            <option>Jewelry</option>
+          </select>
+          <select class="control focus-float">
+            <option>Sort: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+          <input class="control focus-float" type="search" placeholder="Search products…" />
+        </form>
+      </header>
+
+      <section class="grid">
+        <!-- Example products (price ranges match your brief) -->
+        <article class="product card-raise fade-up">
+          <div class="ph ph-1"></div>
+          <h3>Silk Midi Dress</h3>
+          <p class="price">$240</p>
+          <button class="btn add btn-micro tap-bounce">Add to Bag</button>
+        </article>
+
+        <article class="product card-raise fade-up delay-1">
+          <div class="ph ph-2"></div>
+          <h3>Structured Blazer</h3>
+          <p class="price">$320</p>
+          <button class="btn add btn-micro tap-bounce">Add to Bag</button>
+        </article>
+
+        <article class="product card-raise fade-up delay-2">
+          <div class="ph ph-3"></div>
+          <h3>Petite Hoop Earrings</h3>
+          <p class="price">$120</p>
+          <button class="btn add btn-micro tap-bounce">Add to Bag</button>
+        </article>
+
+        <article class="product card-raise fade-up">
+          <div class="ph ph-4"></div>
+          <h3>Cashmere Crew</h3>
+          <p class="price">$180</p>
+          <button class="btn add btn-micro tap-bounce">Add to Bag</button>
+        </article>
+
+        <article class="product card-raise fade-up delay-1">
+          <div class="ph ph-5"></div>
+          <h3>Chain Necklace</h3>
+          <p class="price">$260</p>
+          <button class="btn add btn-micro tap-bounce">Add to Bag</button>
+        </article>
+
+        <article class="product card-raise fade-up delay-2">
+          <div class="ph ph-6"></div>
+          <h3>Pleated Trousers</h3>
+          <p class="price">$210</p>
+          <button class="btn add btn-micro tap-bounce">Add to Bag</button>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer section">
+    <div class="wrap">
+      <p class="tiny">© <span id="y2"></span> Aurora Boutique</p>
+    </div>
+  </footer>
+
+  <script>
+    // subtle stagger on load
+    const io = new IntersectionObserver((entries)=>{
+      for (const en of entries) if (en.isIntersecting) en.target.classList.add('in');
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+    document.getElementById('y2').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

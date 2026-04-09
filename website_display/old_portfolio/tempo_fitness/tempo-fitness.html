@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tempo Fitness — Paris</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tempo-fitness.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav">
+  <div class="logo">Tempo<span>Fitness</span></div>
+  <nav>
+    <a href="#schedule">Schedule</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#memberships">Memberships</a>
+  </nav>
+  <a href="#memberships" class="btn primary">Join Us</a>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" style="background-image: url('images/background-hero.png');">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Push Your Limits</h1>
+    <p>Join Paris' most energetic club.</p>
+    <a href="#memberships" class="btn primary big">Join Us</a>
+  </div>
+</section>
+
+
+<!-- ===== CLASS SCHEDULE ===== -->
+<section id="schedule" class="section schedule">
+  <h2>Weekly Class Schedule</h2>
+  <div class="schedule-grid">
+    <div class="day">Mon</div><div class="day">Tue</div><div class="day">Wed</div><div class="day">Thu</div><div class="day">Fri</div><div class="day">Sat</div><div class="day">Sun</div>
+    <!-- Example slots -->
+    <div>9:00 Yoga</div><div>9:00 HIIT</div><div>9:00 Pilates</div><div>9:00 Boxing</div><div>9:00 Crossfit</div><div>10:00 Spin</div><div>Rest</div>
+    <div>12:00 Spin</div><div>12:00 Yoga</div><div>12:00 Crossfit</div><div>12:00 Pilates</div><div>12:00 HIIT</div><div>11:00 Boxing</div><div>Rest</div>
+    <div>18:00 Boxing</div><div>18:00 Spin</div><div>18:00 HIIT</div><div>18:00 Yoga</div><div>18:00 Pilates</div><div>17:00 Crossfit</div><div>Rest</div>
+  </div>
+</section>
+
+<!-- ===== TRAINERS ===== -->
+<section id="trainers" class="section trainers">
+  <h2>Meet Our Trainers</h2>
+  <div class="trainer-grid">
+    <div class="trainer-card">
+      <img src="images/alex.png" alt="Trainer" />
+      <h3>Alex Moreau</h3>
+      <p>Strength & Conditioning Coach</p>
+      <p class="bio">Helping clients achieve explosive power and endurance.</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <img src="images/sophie.png" alt="Trainer" />
+      <h3>Sophie Laurent</h3>
+      <p>Yoga & Mobility</p>
+      <p class="bio">Focusing on flexibility, balance, and mind-body connection.</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <img src="images/julien.png" alt="Trainer" />
+      <h3>Julien Caron</h3>
+      <p>Cardio & HIIT</p>
+      <p class="bio">Maximizing calorie burn through high-intensity training.</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" class="section gallery">
+  <h2>Our Club</h2>
+  <div class="carousel">
+    <button class="prev">&#10094;</button>
+    <div class="carousel-track">
+      <img src="images/photo1.png" alt="Gym Photo" />
+      <img src="images/photo2.png" alt="Gym Photo" />
+      <img src="images/photo3.png" alt="Gym Photo" />
+    </div>
+    <button class="next">&#10095;</button>
+  </div>
+</section>
+
+<!-- ===== MEMBERSHIPS ===== -->
+<section id="memberships" class="section memberships">
+  <h2>Membership Plans</h2>
+  <div class="plans">
+    <div class="plan-card">
+      <h3>Basic</h3>
+      <p class="price">€30/month</p>
+      <ul>
+        <li>Gym access</li>
+        <li>1 class/week</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <h3>Plus</h3>
+      <p class="price">€50/month</p>
+      <ul>
+        <li>Gym + Classes unlimited</li>
+        <li>2 guest passes/month</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <h3>Premium</h3>
+      <p class="price">€80/month</p>
+      <ul>
+        <li>All Plus benefits</li>
+        <li>Sauna access</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="personal-training">
+    <h3>Personal Training</h3>
+    <label for="sessions">Sessions per week:</label>
+    <select id="sessions">
+      <option value="0">0</option>
+      <option value="1">1 (€20/week)</option>
+      <option value="2">2 (€35/week)</option>
+      <option value="3">3 (€45/week)</option>
+    </select>
+    <p>Total PT cost: <span id="pt-price">€0</span> / month</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h4>Contact</h4>
+      <p>Email: info@tempofitness.com</p>
+      <p>Phone: +33 1 23 45 67 89</p>
+    </div>
+    <div>
+      <h4>Address</h4>
+      <p>123 Rue de Sport, Paris, France</p>
+    </div>
+    <div>
+      <h4>Opening Hours</h4>
+      <p>Mon–Fri: 6am–10pm</p>
+      <p>Sat–Sun: 8am–8pm</p>
+    </div>
+    <div>
+      <h4>Find Us</h4>
+      <iframe src="https://maps.google.com/maps?q=paris&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Personal Training Price
+  const sessions = document.getElementById('sessions');
+  const ptPrice = document.getElementById('pt-price');
+  sessions.addEventListener('change', () => {
+    const val = parseInt(sessions.value);
+    const weekly = val === 1 ? 20 : val === 2 ? 35 : val === 3 ? 45 : 0;
+    ptPrice.textContent = `€${weekly * 4}`;
+  });
+
+  // Gallery Carousel
+  const track = document.querySelector('.carousel-track');
+  const imgs = track.querySelectorAll('img');
+  let idx = 0;
+  function showSlide(i) {
+    idx = (i + imgs.length) % imgs.length;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+  }
+  document.querySelector('.next').onclick = () => showSlide(idx + 1);
+  document.querySelector('.prev').onclick = () => showSlide(idx - 1);
+  setInterval(() => showSlide(idx + 1), 4000);
+</script>
+
+</body>
+</html>

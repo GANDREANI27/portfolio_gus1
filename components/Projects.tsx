@@ -2,138 +2,189 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 interface Project {
   title: string;
   description: string;
   tags: string[];
+  image: string | null;
+  placeholderColor: string;
   liveUrl: string;
-  repoUrl: string;
-  year: string;
+  span: "normal" | "wide" | "tall";
 }
 
 const projects: Project[] = [
   {
-    title: "Lumina SaaS",
-    description:
-      "Application web B2B pour une startup d'analytique. Construite avec Next.js, Supabase et un design system sur mesure. LCP inférieur à 1 seconde sur toutes les pages.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
+    title: "4MOVE",
+    description: "Site vitrine pour une application de coaching sportif. Interface multilingue avec animations fluides et design épuré.",
+    tags: ["HTML", "CSS", "JS"],
+    image: "/projects/4move.png",
+    placeholderColor: "#0066FF",
     liveUrl: "#",
-    repoUrl: "#",
-    year: "2024",
+    span: "wide",
   },
   {
-    title: "Vivid Studio",
-    description:
-      "Portfolio et plateforme de réservation pour une agence créative. Transitions fluides, animations au scroll et CMS personnalisé pour la gestion du contenu.",
-    tags: ["React", "Framer Motion", "Sanity CMS", "GSAP"],
+    title: "Blizz'Art",
+    description: "Portfolio en ligne pour une artiste peintre. Galerie immersive mettant en valeur ses œuvres.",
+    tags: ["HTML", "CSS", "JS"],
+    image: "/projects/blizzart.png",
+    placeholderColor: "#111827",
     liveUrl: "#",
-    repoUrl: "#",
-    year: "2024",
+    span: "normal",
   },
   {
-    title: "Pulse Commerce",
-    description:
-      "Boutique e-commerce headless pour une marque de mode. Filtres dynamiques, liste de souhaits et animations panier entièrement personnalisés.",
-    tags: ["Next.js", "Shopify", "GraphQL", "Framer Motion"],
+    title: "CODARIS",
+    description: "Site corporate pour une société de services numériques. Design professionnel et moderne.",
+    tags: ["HTML", "CSS", "JS"],
+    image: "/projects/codaris.png",
+    placeholderColor: "#1e3a5f",
     liveUrl: "#",
-    repoUrl: "#",
-    year: "2023",
+    span: "normal",
+  },
+  {
+    title: "FreelanceShield",
+    description: "Plateforme de protection pour freelances. Outils de gestion de contrats, facturation et couverture juridique.",
+    tags: ["HTML", "CSS", "JS"],
+    image: null,
+    placeholderColor: "#0066FF",
+    liveUrl: "#",
+    span: "normal",
+  },
+  {
+    title: "iSave",
+    description: "Application web de gestion d'épargne personnelle. Tableaux de bord intuitifs et suivi des objectifs financiers.",
+    tags: ["HTML", "CSS"],
+    image: "/projects/isave.png",
+    placeholderColor: "#0f4c81",
+    liveUrl: "#",
+    span: "normal",
+  },
+  {
+    title: "Ancien Portfolio",
+    description: "Mon portfolio précédent. Première version entièrement codée à la main, avec plusieurs projets intégrés.",
+    tags: ["HTML", "CSS", "JS"],
+    image: "/projects/old_portfolio.png",
+    placeholderColor: "#374151",
+    liveUrl: "#",
+    span: "wide",
   },
 ];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function BentoCard({ project, index, inView }: { project: Project; index: number; inView: boolean }) {
   const [hovered, setHovered] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      whileHover={{ y: -6 }}
-      className="group relative rounded-3xl border border-gray-100 bg-white overflow-hidden cursor-default"
+      className={`relative rounded-2xl overflow-hidden cursor-pointer group
+        ${project.span === "wide" ? "md:col-span-2" : "col-span-1"}
+        ${project.span === "tall" ? "md:row-span-2" : ""}
+        h-64 md:h-72
+      `}
       style={{
-        boxShadow: hovered
-          ? "0 20px 60px rgba(0,102,255,0.12)"
-          : "0 2px 20px rgba(0,0,0,0.04)",
+        boxShadow: hovered ? "0 24px 60px rgba(0,0,0,0.18)" : "0 2px 16px rgba(0,0,0,0.08)",
         transition: "box-shadow 0.4s ease",
       }}
     >
-      {/* Top accent bar */}
-      <div className="h-1 w-full bg-[#0066FF]" />
-
-      {/* Card visual area */}
-      <div className="relative h-52 bg-blue-50 flex items-center justify-center overflow-hidden">
+      {/* Background image or color */}
+      {project.image ? (
+        <>
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover object-top transition-transform duration-700 ease-out"
+            style={{ transform: hovered ? "scale(1.06)" : "scale(1)" }}
+          />
+          {/* Dark overlay — stronger on hover to make text pop */}
+          <div
+            className="absolute inset-0 transition-opacity duration-400"
+            style={{
+              background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.05) 100%)",
+              opacity: hovered ? 1 : 0.7,
+            }}
+          />
+        </>
+      ) : (
         <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #0066FF40 1px, transparent 0)`,
-            backgroundSize: "28px 28px",
-          }}
-        />
-        <motion.div
-          animate={hovered ? { scale: 1.05, rotate: -1 } : { scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 200, damping: 20 }}
-          className="relative z-10 w-40 h-28 rounded-xl bg-white/80 backdrop-blur-sm shadow-xl border border-white/60 flex flex-col p-3 gap-2"
+          className="absolute inset-0"
+          style={{ backgroundColor: project.placeholderColor }}
         >
-          <div className="h-2 w-12 rounded-full bg-[#0066FF]" />
-          <div className="h-1.5 w-20 rounded-full bg-gray-200" />
-          <div className="h-1.5 w-16 rounded-full bg-gray-200" />
-          <div className="mt-auto flex gap-1.5">
-            <div className="h-5 w-10 rounded-md bg-blue-100" />
-            <div className="h-5 w-10 rounded-md bg-gray-100" />
-          </div>
-        </motion.div>
-
-        <div className="absolute top-4 right-4 text-xs font-semibold px-3 py-1 rounded-full text-white bg-[#0066FF]">
-          {project.year}
+          {/* Dot grid pattern */}
+          <div
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)`,
+              backgroundSize: "24px 24px",
+            }}
+          />
         </div>
-      </div>
+      )}
 
       {/* Content */}
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
-        <p className="text-sm text-gray-500 leading-relaxed mb-4">{project.description}</p>
-
-        <div className="flex flex-wrap gap-2 mb-5">
+      <div className="absolute inset-0 flex flex-col justify-end p-5">
+        {/* Tags */}
+        <motion.div
+          animate={{ y: hovered ? 0 : 4, opacity: hovered ? 1 : 0 }}
+          transition={{ duration: 0.25 }}
+          className="flex flex-wrap gap-1.5 mb-2"
+        >
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs font-medium px-2.5 py-1 rounded-full bg-gray-50 border border-gray-100 text-gray-500"
+              className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white border border-white/20"
             >
               {tag}
             </span>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={project.liveUrl}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white px-4 py-2 rounded-full bg-[#0066FF] hover:bg-[#0052CC] transition-colors duration-200 hover:scale-105 active:scale-95"
-          >
-            Voir le site <ArrowUpRight size={12} />
-          </a>
-          <a
-            href={project.repoUrl}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-900 px-3 py-2 rounded-full border border-gray-100 hover:border-gray-200 transition-all duration-200"
-          >
-            <Github size={13} /> Code
-          </a>
-        </div>
+        <h3 className="text-white font-black text-xl leading-tight mb-1">{project.title}</h3>
+
+        <motion.p
+          animate={{ y: hovered ? 0 : 8, opacity: hovered ? 1 : 0 }}
+          transition={{ duration: 0.3 }}
+          className="text-white/80 text-xs leading-relaxed mb-3"
+        >
+          {project.description}
+        </motion.p>
+
+        <motion.a
+          href={project.liveUrl}
+          onClick={(e) => e.stopPropagation()}
+          animate={{ y: hovered ? 0 : 10, opacity: hovered ? 1 : 0 }}
+          transition={{ duration: 0.3, delay: 0.04 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="inline-flex items-center gap-1.5 self-start text-xs font-semibold px-4 py-2 rounded-full bg-white text-[#0066FF] hover:bg-blue-50 transition-colors duration-200"
+        >
+          Voir le site <ArrowUpRight size={12} />
+        </motion.a>
       </div>
+
+      {/* Top-right arrow — visible when not hovered */}
+      <motion.div
+        animate={{ opacity: hovered ? 0 : 1 }}
+        transition={{ duration: 0.2 }}
+        className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/20 backdrop-blur-sm flex items-center justify-center"
+      >
+        <ArrowUpRight size={14} className="text-white" />
+      </motion.div>
     </motion.div>
   );
 }
 
 export default function Projects() {
   const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-80px" });
+  const gridInView = useInView(gridRef, { once: true, margin: "-60px" });
 
   return (
     <section id="projects" className="relative py-32 px-6 overflow-hidden">
@@ -155,21 +206,25 @@ export default function Projects() {
             initial={{ opacity: 0, y: 30 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
           >
             <h2 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
               Projets{" "}
               <span className="text-[#0066FF]">sélectionnés</span>
             </h2>
             <p className="text-gray-400 max-w-xs text-sm leading-relaxed">
-              Quelques projets dont je suis fier. Chacun a résolu de vrais problèmes pour de vraies personnes.
+              Passez la souris sur une carte pour en savoir plus.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Bento grid */}
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        >
           {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+            <BentoCard key={project.title} project={project} index={i} inView={gridInView} />
           ))}
         </div>
       </div>

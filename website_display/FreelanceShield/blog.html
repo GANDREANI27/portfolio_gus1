@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - FreelanceShield</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .blog-header {
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            background: var(--color-grey-blue);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .article-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .article-image {
+            height: 200px;
+            background: #CBD5E1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748B;
+        }
+
+        .article-content {
+            padding: var(--spacing-md);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .article-tag {
+            font-size: 0.8rem;
+            color: var(--color-blue-electric);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .article-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+
+        .article-excerpt {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            margin-bottom: var(--spacing-md);
+            flex: 1;
+        }
+
+        .read-more {
+            color: var(--color-blue-electric);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="trail-canvas"></canvas>
+
+    <!-- Nav -->
+    <nav class="glass-panel"
+        style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; padding: 1rem 2rem; z-index: 100; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html"
+            style="font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; color: var(--color-cobalt-deep); display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="shield-check" style="color: var(--color-blue-electric);"></i>
+            FreelanceShield
+        </a>
+        <div class="flex gap-md items-center">
+            <a href="index.html#problem">Problème</a>
+            <a href="index.html#solution">Solution</a>
+            <a href="blog.html" class="text-electric">Blog</a>
+            <a href="app.html" class="btn btn-primary">Créer un contrat</a>
+        </div>
+    </nav>
+
+    <header class="blog-header">
+        <div class="container fade-in-up">
+            <h1>Le Guide du Freelance Serein</h1>
+            <p style="color: var(--color-text-muted); margin-top: var(--spacing-sm);">Conseils juridiques, astuces de
+                négociation et vie de freelance.</p>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: var(--spacing-xl);">
+        <div class="blog-grid">
+            <!-- Article 1 -->
+            <a href="article.html" class="article-card fade-in-up">
+                <div class="article-image" style="background: #DBEAFE;">
+                    <i data-lucide="file-warning" size="48" color="#2563EB"></i>
+                </div>
+                <div class="article-content">
+                    <span class="article-tag">Juridique</span>
+                    <h3 class="article-title">3 clauses indispensables pour éviter les impayés</h3>
+                    <p class="article-excerpt">Découvrez les protections juridiques que 90% des freelances oublient
+                        d'inclure dans leurs devis.</p>
+                    <div class="read-more">Lire l'article <i data-lucide="arrow-right" size="16"></i></div>
+                </div>
+            </a>
+
+            <!-- Article 2 -->
+            <a href="#" class="article-card fade-in-up" style="transition-delay: 0.1s;">
+                <div class="article-image" style="background: #DCFCE7;">
+                    <i data-lucide="dollar-sign" size="48" color="#059669"></i>
+                </div>
+                <div class="article-content">
+                    <span class="article-tag">Finance</span>
+                    <h3 class="article-title">Comment demander un acompte sans faire peur ?</h3>
+                    <p class="article-excerpt">L'acompte est votre meilleure assurance. Voici les scripts exacts pour le
+                        demander à vos clients.</p>
+                    <div class="read-more">Lire l'article <i data-lucide="arrow-right" size="16"></i></div>
+                </div>
+            </a>
+
+            <!-- Article 3 -->
+            <a href="#" class="article-card fade-in-up" style="transition-delay: 0.2s;">
+                <div class="article-image" style="background: #FEF3C7;">
+                    <i data-lucide="clock" size="48" color="#D97706"></i>
+                </div>
+                <div class="article-content">
+                    <span class="article-tag">Productivité</span>
+                    <h3 class="article-title">Arrêtez de perdre du temps sur l'administratif</h3>
+                    <p class="article-excerpt">Les outils et méthodes pour réduire votre temps de gestion par 4.</p>
+                    <div class="read-more">Lire l'article <i data-lucide="arrow-right" size="16"></i></div>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer style="background: var(--color-cobalt-deep); color: var(--color-white); padding: var(--spacing-lg) 0;">
+        <div class="container text-center">
+            <p>&copy; 2025 FreelanceShield. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="js/mouse-trail.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

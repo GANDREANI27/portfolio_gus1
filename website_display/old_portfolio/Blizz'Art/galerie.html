@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galerie – Blizz’Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body{background:var(--bg-alt)}
+    .gal-header{padding:24px;text-align:center}
+    .gal-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,7vw,72px)}
+    .masonry{column-count:1;column-gap:12px;padding:0 16px 48px}
+    .masonry-item{break-inside:avoid;margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--glass);cursor:pointer;transition:transform .2s ease}
+    .masonry-item:hover{transform:translateY(-3px)}
+    @media(min-width:700px){ .masonry{column-count:2} }
+    @media(min-width:1000px){ .masonry{column-count:3} }
+
+    /* Lightbox/carousel */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:60}
+    .lightbox.open{display:flex}
+    .lightbox img, .lightbox video{max-width:90vw;max-height:82vh;border-radius:12px}
+    .lb-nav{position:absolute;inset-inline:0;bottom:28px;display:flex;gap:10px;justify-content:center}
+    .lb-dot{width:10px;height:10px;border-radius:50%;background:#aaa;opacity:.6}
+    .lb-dot.active{background:var(--accent);opacity:1}
+    .lb-close, .lb-prev, .lb-next{
+      position:absolute;top:18px;padding:10px 14px;border-radius:10px;background:var(--glass);border:1px solid var(--border)
+    }
+    .lb-close{right:18px}
+    .lb-prev{left:18px}
+    .lb-next{right:72px}
+  </style>
+</head>
+<body>
+  <header class="nav" style="position:sticky">
+    <a href="index.html" class="brand">BLIZZ’ART</a>
+    <nav class="nav-links">
+      <a href="index.html#associations">L’asso</a>
+      <a href="index.html#poles">Pôles</a>
+      <a href="index.html#events">Événements</a>
+      <a href="index.html#sponsors">Sponsors</a>
+      <a href="galerie.html" class="btn-nav">Galerie</a>
+    </nav>
+  </header>
+
+  <div class="gal-header">
+    <h1 class="gal-title">Galerie</h1>
+    <p class="muted">Grille animée + carousels plein écran</p>
+  </div>
+
+  <main class="masonry" id="masonry">
+    <!-- Remplace par tes images/vidéos. Mélange possible -->
+    <figure class="masonry-item"><img src="assets/gal1.jpg" alt=""></figure>
+    <figure class="masonry-item"><img src="assets/gal2.jpg" alt=""></figure>
+    <figure class="masonry-item"><video src="assets/clip1.mp4" muted autoplay loop playsinline></video></figure>
+    <figure class="masonry-item"><img src="assets/gal3.jpg" alt=""></figure>
+    <figure class="masonry-item"><img src="assets/gal4.jpg" alt=""></figure>
+    <figure class="masonry-item"><video src="assets/clip2.mp4" muted autoplay loop playsinline></video></figure>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-prev" aria-label="Précédent">‹</button>
+    <button class="lb-next" aria-label="Suivant">›</button>
+    <button class="lb-close" aria-label="Fermer">✕</button>
+    <div class="lb-media"></div>
+    <div class="lb-nav" id="lb-dots"></div>
+  </div>
+
+  <script>
+    // Simple lightbox + carousel
+    const items = Array.from(document.querySelectorAll('.masonry-item'));
+    const lb = document.getElementById('lightbox');
+    const lbMedia = lb.querySelector('.lb-media');
+    const dots = document.getElementById('lb-dots');
+    let i = 0;
+
+    function openLB(idx){
+      i = idx;
+      render();
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+    }
+    function closeLB(){
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden','true');
+      lbMedia.innerHTML = ''; dots.innerHTML = '';
+    }
+    function render(){
+      const el = items[i].firstElementChild.cloneNode(true);
+      el.removeAttribute('autoplay'); // éviter double lecture
+      lbMedia.innerHTML = ''; lbMedia.appendChild(el);
+      // dots
+      dots.innerHTML = items.map((_,k)=>`<div class="lb-dot ${k===i?'active':''}"></div>`).join('');
+      Array.from(dots.children).forEach((d,k)=>d.addEventListener('click',()=>{i=k;render();}));
+    }
+
+    items.forEach((it,idx)=> it.addEventListener('click', ()=>openLB(idx)));
+    lb.querySelector('.lb-close').addEventListener('click', closeLB);
+    lb.querySelector('.lb-prev').addEventListener('click', ()=>{ i=(i-1+items.length)%items.length; render(); });
+    lb.querySelector('.lb-next').addEventListener('click', ()=>{ i=(i+1)%items.length; render(); });
+    lb.addEventListener('click', e=>{ if(e.target===lb) closeLB(); });
+    window.addEventListener('keydown', e=>{ if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') closeLB();
+      if(e.key==='ArrowLeft') lb.querySelector('.lb-prev').click();
+      if(e.key==='ArrowRight') lb.querySelector('.lb-next').click();
+    });
+  </script>
+</body>
+</html>

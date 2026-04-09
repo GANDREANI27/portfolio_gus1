@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gustave Andreani — Portfolio</title>
+  <meta name="description" content="Front-end Developer & Digital Product Designer — portfolio de Gustave Andreani." />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Toolbar (reste visible partout) -->
+  <div class="toolbar">
+    <button id="themeToggle" class="btn icon ripple" aria-label="Basculer thème">🌓</button>
+    <button id="langToggle" class="btn ghost ripple" aria-label="Basculer langue">FR / EN</button>
+  </div>
+
+  <!-- Header / Nav (entièrement masqué sur mobile via CSS) -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#hero" class="logo">
+        <span class="logo__mark">GA</span>
+        <span>Gustave Andreani</span>
+      </a>
+      <ul class="nav__links">
+        <li><a class="nav__link" href="#skills" data-i18n="nav.skills">Compétences</a></li>
+        <li><a class="nav__link" href="#projects" data-i18n="nav.projects">Projets</a></li>
+        <li><a class="nav__link" href="#pricing" data-i18n="nav.pricing">Tarifs</a></li>
+        <li><a class="nav__link" href="#experience" data-i18n="nav.experience">Expérience</a></li>
+        <li><a class="nav__link" href="#education" data-i18n="nav.education">Éducation</a></li>
+        <li><a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero container">
+    <div class="hero__copy">
+      <h1 class="hero__title" data-i18n="hero.title">Front-end Developer & Digital Product Designer</h1>
+      <p class="hero__subtitle" data-i18n="hero.subtitle">Je conçois des sites B2C élégants avec des animations fluides, en écoutant vos besoins.</p>
+
+      <div class="hero__cta">
+        <a href="#projects" class="btn primary ripple" data-i18n="cta.viewWork">Voir mes projets</a>
+        <a href="#pricing" class="btn ghost ripple" data-i18n="cta.pricing">Voir les tarifs</a>
+      </div>
+
+      <ul class="hero__chips">
+        <li class="chip">HTML</li>
+        <li class="chip">CSS</li>
+        <li class="chip">JS</li>
+        <li class="chip">Figma</li>
+        <li class="chip">Procreate</li>
+      </ul>
+    </div>
+
+    <div class="hero__media reveal">
+      <div class="photo-card">
+        <div class="photo-card__frame">
+          <!-- Remplace par ton image rectangulaire 4/5 -->
+          <img src="images/gustave.png"Gustave Andreani" class="profile-rect">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="skills.title">Compétences</h2>
+        <p class="section__kicker" data-i18n="skills.kicker">Du prototype au site animé, prêt à convertir.</p>
+      </header>
+
+      <div class="skills grid three">
+        <article class="skill reveal">
+          <h3>Front-end</h3>
+          <p class="small">HTML, CSS (Grid/Flex), JS (ES6+), Accessibilité</p>
+          <ul class="tags"><li>Responsive</li><li>Animations</li><li>Performance</li></ul>
+        </article>
+        <article class="skill reveal">
+          <h3>Design</h3>
+          <p class="small">Wireframes, UI kits, Systèmes de design</p>
+          <ul class="tags"><li>Figma</li><li>Procreate</li><li>Protos interactifs</li></ul>
+        </article>
+        <article class="skill reveal">
+          <h3>Workflow</h3>
+          <p class="small">Composants réutilisables, bonnes pratiques, QA</p>
+          <ul class="tags"><li>SEO</li><li>Clean code</li><li>Docs</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="projects.title">Projets</h2>
+        <p class="section__kicker" data-i18n="projects.kicker">Une sélection cohérente, animée et élégante.</p>
+      </header>
+
+      <div class="grid three">
+        <article class="card project reveal">
+          <div class="card__media">
+            <img src="aurora/images/aurora-homepage.png" alt="Aurora Boutique Homepage">
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Aurora Boutique</h3>
+            <p class="card__text" data-i18n="projects.aurora.text">E-commerce minimal pour prêt-à-porter féminin, avec carrousel plein écran et animations.</p>
+            <a href="aurora-index.html" class="btn text ripple" data-i18n="projects.view">Voir</a>
+          </div>
+        </article>
+        <article class="card project reveal">
+          <div class="card__media">
+            <img src="tempo_fitness/images/tempo-homepage.png" alt="Tempo Fitness Mockup">
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Tempo Fitness</h3>
+            <p class="card__text" data-i18n="projects.tempo.text">Site de club (bleu électrique), planning hebdo et offres d’adhésion.</p>
+            <a href="tempo-fitness.html" class="btn text ripple" data-i18n="projects.view">Voir</a>
+          </div>
+        </article>
+        <article class="card project reveal">
+          <div class="card__media">
+            <img src="voyageur_stays/images/homepage_voyageur.png" alt="Voyageur Stays" />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Voyageur Stays</h3>
+            <p class="card__text" data-i18n="projects.voyageur.text">Agence de voyages luxe, héros carrousel + formulaire d’inquiry.</p>
+            <a href="voyageur-stays.html" class="btn text ripple" data-i18n="projects.view">Voir</a>
+          </div>
+        </article>
+        <article class="card project reveal">
+          <div class="card__media">
+            <img src="iSave/isave_homepage.png" alt="iSave" />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">iSave</h3>
+            <p class="card__text">Association de Secourisme</p>
+            <a href="iSave/index.html" class="btn text ripple" data-i18n="projects.view">Voir</a>
+          </div>
+        </article>
+        <article class="card project reveal">
+          <div class="card__media">
+            <img src="tetatetes/tetatetes_homepage.png" alt="tetatetes" />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Tetatetes</h3>
+            <p class="card__text">DJs - Lille</p>
+            <a href="tetatetes/index.html" class="btn text ripple" data-i18n="projects.view">Voir</a>
+          </div>
+        </article>
+        <article class="card project reveal">
+          <div class="card__media">
+            <img src="Blizz'Art/blizzart_homepage.png" alt="Blizz'Art" />
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Blizz'Art</h3>
+            <p class="card__text">Association d'artistes organisant des concerts</p>
+            <a href="Blizz'Art/index.html" class="btn text ripple" data-i18n="projects.view">Voir</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="pricing.title">Tarifs</h2>
+        <p class="section__kicker" data-i18n="pricing.kicker">Des offres claires, adaptées à votre projet.</p>
+      </header>
+
+      <div class="pricing-grid">
+        <article class="price-card reveal">
+          <div class="badge" data-i18n="pricing.basic.badge">Idéal pour débuter</div>
+          <h3 class="price-title" data-i18n="pricing.basic.title">Site vitrine</h3>
+          <p class="price" data-i18n="pricing.basic.price">400–900 €</p>
+          <ul class="features">
+            <li data-i18n="pricing.basic.f1">1–3 pages</li>
+            <li data-i18n="pricing.basic.f2">Design personnalisé</li>
+            <li data-i18n="pricing.basic.f3">Responsive & animations</li>
+            <li data-i18n="pricing.basic.f4">Formulaire de contact</li>
+            <li data-i18n="pricing.basic.f5">Livraison rapide</li>
+          </ul>
+          <a href="#contact" class="btn primary ripple stretch" data-i18n="pricing.cta">Demander un devis</a>
+        </article>
+
+        <article class="price-card highlight reveal">
+          <div class="badge" data-i18n="pricing.std.badge">Populaire</div>
+          <h3 class="price-title" data-i18n="pricing.std.title">Site dynamique</h3>
+          <p class="price" data-i18n="pricing.std.price">900–1 600 €</p>
+          <ul class="features">
+            <li data-i18n="pricing.std.f1">Carrousels, galeries, effets</li>
+            <li data-i18n="pricing.std.f2">Pages supplémentaires</li>
+            <li data-i18n="pricing.std.f3">Optimisation performance</li>
+            <li data-i18n="pricing.std.f4">SEO de base</li>
+            <li data-i18n="pricing.std.f5">Support à la mise en ligne</li>
+          </ul>
+          <a href="#contact" class="btn primary ripple stretch" data-i18n="pricing.cta">Demander un devis</a>
+        </article>
+
+        <article class="price-card reveal">
+          <div class="badge" data-i18n="pricing.pro.badge">Marques & boutiques</div>
+          <h3 class="price-title" data-i18n="pricing.pro.title">E-commerce</h3>
+          <p class="price" data-i18n="pricing.pro.price">1 800–3 500 €+</p>
+          <ul class="features">
+            <li data-i18n="pricing.pro.f1">Catalogue & fiches produits</li>
+            <li data-i18n="pricing.pro.f2">Style premium & motion</li>
+            <li data-i18n="pricing.pro.f3">Contact/commande</li>
+            <li data-i18n="pricing.pro.f4">Intégration CMS/Shopify (option)</li>
+            <li data-i18n="pricing.pro.f5">Formation prise en main</li>
+          </ul>
+          <a href="#contact" class="btn primary ripple stretch" data-i18n="pricing.cta">Demander un devis</a>
+        </article>
+
+        <article class="price-card reveal">
+          <div class="badge" data-i18n="pricing.maint.badge">Option</div>
+          <h3 class="price-title" data-i18n="pricing.maint.title">Maintenance</h3>
+          <p class="price" data-i18n="pricing.maint.price">50–100 €/mois</p>
+          <ul class="features">
+            <li data-i18n="pricing.maint.f1">Mises à jour & sauvegardes</li>
+            <li data-i18n="pricing.maint.f2">Corrections mineures</li>
+            <li data-i18n="pricing.maint.f3">Suivi performance</li>
+            <li data-i18n="pricing.maint.f4">Aide contenu</li>
+          </ul>
+          <a href="#contact" class="btn ghost ripple stretch" data-i18n="pricing.contact">Parler du besoin</a>
+        </article>
+      </div>
+
+      <p class="small muted center reveal" data-i18n="pricing.note">Tarifs indicatifs — un devis précis est établi selon la complexité, le contenu et les délais.</p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="exp.title">Expérience</h2>
+        <p class="section__kicker" data-i18n="exp.kicker">Stages & missions</p>
+      </header>
+
+      <ul class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__dot"></span>
+          <div class="timeline__card">
+            <h3>Technicien — SDEL (VINCI)</h3>
+            <p class="meta">1 mois</p>
+            <p class="desc">Support technique et coordination.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__dot"></span>
+          <div class="timeline__card">
+            <h3>Technicien — Hexacath</h3>
+            <p class="meta">2 semaines</p>
+            <p class="desc">Assistance et suivi opérationnel.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__dot"></span>
+          <div class="timeline__card">
+            <h3>Développeur web — Angel Eyes</h3>
+            <p class="meta">2 semaines</p>
+            <p class="desc">Intégration front & micro-interactions.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" class="section">
+    <div class="container">
+      <header class="section__head">
+        <h2 class="section__title" data-i18n="edu.title">Éducation</h2>
+        <p class="section__kicker" data-i18n="edu.kicker">Parcours & certifications</p>
+      </header>
+
+      <div class="grid two">
+        <div class="edu reveal">
+          <h3>International Baccalauréat (BFI)</h3>
+          <ul class="list">
+            <li>AP Langage & Littérature</li>
+            <li>AP Human Geography</li>
+          </ul>
+        </div>
+        <div class="edu reveal">
+          <h3>Langues & Tests</h3>
+          <ul class="list">
+            <li>Cambridge Test</li>
+            <li>IELTS</li>
+            <li>Italien B1</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container grid two contact">
+      <div class="contact__panel reveal">
+        <h2 class="section__title" data-i18n="contact.title">Contact</h2>
+        <ul class="contact__list">
+          <li><a href="mailto:gustave.andreani@gmail.com">gustave.andreani@gmail.com</a></li>
+          <li><a href="tel:+33637612786">06 37 61 27 86</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+        <p class="small" data-i18n="contact.note">Disponible pour missions et freelance.</p>
+      </div>
+
+      <form class="form reveal" onsubmit="event.preventDefault()">
+        <div class="field">
+          <label for="name" class="small" data-i18n="form.name">Nom</label>
+          <input id="name" type="text" placeholder="Votre nom" required />
+        </div>
+        <div class="field">
+          <label for="email" class="small">Email</label>
+          <input id="email" type="email" placeholder="adresse@mail.com" required />
+        </div>
+        <div class="field">
+          <label for="msg" class="small" data-i18n="form.message">Message</label>
+          <textarea id="msg" rows="5" placeholder="Votre message"></textarea>
+        </div>
+        <button class="btn primary ripple" type="submit" data-i18n="form.send">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="small">© <span id="y"></span> Gustave Andreani</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=> {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Theme toggle (dark/light) — animation douce
+    const themeBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.add('theme-smooth'); // active les transitions
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      setTimeout(()=>document.body.classList.remove('theme-smooth'), 500);
+    });
+
+    // i18n minimal
+    const I18N = {
+      fr: {
+        "nav.skills":"Compétences","nav.projects":"Projets","nav.pricing":"Tarifs","nav.experience":"Expérience","nav.education":"Éducation","nav.contact":"Contact",
+        "hero.title":"Front-end Developer & Digital Product Designer",
+        "hero.subtitle":"Je conçois des sites B2C élégants avec des animations fluides, en écoutant vos besoins.",
+        "cta.viewWork":"Voir mes projets","cta.pricing":"Voir les tarifs",
+        "skills.title":"Compétences","skills.kicker":"Du prototype au site animé, prêt à convertir.",
+        "projects.title":"Projets","projects.kicker":"Une sélection cohérente, animée et élégante.",
+        "projects.aurora.text":"E-commerce minimal pour prêt-à-porter féminin, avec carrousel plein écran et animations.",
+        "projects.tempo.text":"Site de club (bleu électrique), planning hebdo et offres d’adhésion.",
+        "projects.voyageur.text":"Agence de voyages luxe, héros carrousel + formulaire d’inquiry.",
+        "projects.view":"Voir",
+        "pricing.title":"Tarifs","pricing.kicker":"Des offres claires, adaptées à votre projet.",
+        "pricing.basic.badge":"Idéal pour débuter","pricing.basic.title":"Site vitrine","pricing.basic.price":"400–900 €",
+        "pricing.basic.f1":"1–3 pages","pricing.basic.f2":"Design personnalisé","pricing.basic.f3":"Responsive & animations","pricing.basic.f4":"Formulaire de contact","pricing.basic.f5":"Livraison rapide",
+        "pricing.std.badge":"Populaire","pricing.std.title":"Site dynamique","pricing.std.price":"900–1 600 €",
+        "pricing.std.f1":"Carrousels, galeries, effets","pricing.std.f2":"Pages supplémentaires","pricing.std.f3":"Optimisation performance","pricing.std.f4":"SEO de base","pricing.std.f5":"Support à la mise en ligne",
+        "pricing.pro.badge":"Marques & boutiques","pricing.pro.title":"E-commerce","pricing.pro.price":"1 800–3 500 €+",
+        "pricing.pro.f1":"Catalogue & fiches produits","pricing.pro.f2":"Style premium & motion","pricing.pro.f3":"Contact/commande","pricing.pro.f4":"Intégration CMS/Shopify (option)","pricing.pro.f5":"Formation prise en main",
+        "pricing.maint.badge":"Option","pricing.maint.title":"Maintenance","pricing.maint.price":"50–100 €/mois",
+        "pricing.maint.f1":"Mises à jour & sauvegardes","pricing.maint.f2":"Corrections mineures","pricing.maint.f3":"Suivi performance","pricing.maint.f4":"Aide contenu",
+        "pricing.cta":"Demander un devis","pricing.contact":"Parler du besoin",
+        "pricing.note":"Tarifs indicatifs — un devis précis est établi selon la complexité, le contenu et les délais.",
+        "exp.title":"Expérience","exp.kicker":"Stages & missions",
+        "edu.title":"Éducation","edu.kicker":"Parcours & certifications",
+        "contact.title":"Contact","contact.note":"Disponible pour missions et freelance.",
+        "form.name":"Nom","form.message":"Message","form.send":"Envoyer"
+      },
+      en: {
+        "nav.skills":"Skills","nav.projects":"Projects","nav.pricing":"Pricing","nav.experience":"Experience","nav.education":"Education","nav.contact":"Contact",
+        "hero.title":"Front-end Developer & Digital Product Designer",
+        "hero.subtitle":"I craft elegant B2C websites with seamless motion, always listening to client needs.",
+        "cta.viewWork":"View Work","cta.pricing":"View Pricing",
+        "skills.title":"Skills","skills.kicker":"From prototype to animated site, built to convert.",
+        "projects.title":"Projects","projects.kicker":"A cohesive, animated, elegant selection.",
+        "projects.aurora.text":"Minimal womenswear e-commerce with full-bleed carousel and motion.",
+        "projects.tempo.text":"Energetic club site (electric blue), weekly schedule and memberships.",
+        "projects.voyageur.text":"Luxury travel agency with hero carousel and inquiry form.",
+        "projects.view":"View",
+        "pricing.title":"Pricing","pricing.kicker":"Clear packages tailored to your project.",
+        "pricing.basic.badge":"Great to start","pricing.basic.title":"Showcase site","pricing.basic.price":"€400–€900",
+        "pricing.basic.f1":"1–3 pages","pricing.basic.f2":"Custom design","pricing.basic.f3":"Responsive & animations","pricing.basic.f4":"Contact form","pricing.basic.f5":"Fast delivery",
+        "pricing.std.badge":"Popular","pricing.std.title":"Dynamic site","pricing.std.price":"€900–€1,600",
+        "pricing.std.f1":"Carousels, galleries, effects","pricing.std.f2":"Extra pages","pricing.std.f3":"Performance optimization","pricing.std.f4":"Basic SEO","pricing.std.f5":"Launch support",
+        "pricing.pro.badge":"Brands & shops","pricing.pro.title":"E-commerce","pricing.pro.price":"€1,800–€3,500+",
+        "pricing.pro.f1":"Catalog & product pages","pricing.pro.f2":"Premium style & motion","pricing.pro.f3":"Contact / order flow","pricing.pro.f4":"CMS/Shopify integration (option)","pricing.pro.f5":"Handover training",
+        "pricing.maint.badge":"Add-on","pricing.maint.title":"Maintenance","pricing.maint.price":"€50–€100 /mo",
+        "pricing.maint.f1":"Updates & backups","pricing.maint.f2":"Minor fixes","pricing.maint.f3":"Performance watch","pricing.maint.f4":"Content help",
+        "pricing.cta":"Request a quote","pricing.contact":"Discuss needs",
+        "pricing.note":"Indicative ranges — final quote depends on complexity, content and timeline.",
+        "exp.title":"Experience","exp.kicker":"Internships & missions",
+        "edu.title":"Education","edu.kicker":"Path & certifications",
+        "contact.title":"Contact","contact.note":"Available for missions and freelance.",
+        "form.name":"Name","form.message":"Message","form.send":"Send"
+      }
+    };
+
+    const langBtn = document.getElementById('langToggle');
+    const setLang = (lang) => {
+      document.documentElement.lang = lang === 'en' ? 'en' : 'fr';
+      document.querySelectorAll('[data-i18n]').forEach(node => {
+        const key = node.getAttribute('data-i18n');
+        if (I18N[lang][key]) node.textContent = I18N[lang][key];
+      });
+      localStorage.setItem('lang', lang);
+    };
+    setLang(localStorage.getItem('lang') || 'fr');
+    langBtn.addEventListener('click', () => {
+      const next = (document.documentElement.lang === 'fr') ? 'en' : 'fr';
+      setLang(next);
+    });
+  </script>
+</body>
+</html>
+
+
+
+

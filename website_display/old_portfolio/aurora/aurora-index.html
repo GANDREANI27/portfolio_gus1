@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora Boutique — Womenswear</title>
+  <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="aurora-styles.css" />
+</head>
+<body class="theme-fashion">
+  <!-- NAV -->
+  <header class="nav">
+    <a href="aurora-index.html" class="brand hover-float">
+      <span class="mark">A</span>
+      <span class="name">Aurora Boutique</span>
+    </a>
+    <nav class="links">
+      <a href="#hero" class="link-underline">Home</a>
+      <a href="#about" class="link-underline">About</a>
+      <a href="aurora-catalog.html" class="link-underline">Catalog</a>
+      <a href="#contact" class="link-underline">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO with full-viewport background carousel -->
+  <section id="hero" class="hero">
+    <div class="carousel" id="carousel" aria-label="Womenswear looks carousel">
+      <div class="track" id="track" tabindex="0" aria-roledescription="scrollable list">
+        <article class="slide"><img src="images/homepage_images/image1.png" alt="Aurora womenswear 1"></article>
+        <article class="slide"><img src="images/homepage_images/image2.png" alt="Aurora womenswear 2"></article>
+        <article class="slide"><img src="images/homepage_images/image3.png" alt="Aurora womenswear 3"></article>
+        <article class="slide"><img src="images/homepage_images/image4.png" alt="Aurora womenswear 4"></article>
+        <article class="slide"><img src="images/homepage_images/image5.png" alt="Aurora womenswear 5"></article>
+      </div>
+      <div class="vignette"></div>
+    </div>
+
+
+    <!-- Centered title + CTA on top of carousel -->
+    <div class="hero-copy fade-up">
+      <h1 class="title shimmer">
+        <span class="title-top">Aurora</span>
+        <span class="title-bottom">Boutique</span>
+      </h1>
+      <a href="aurora-catalog.html" class="btn primary btn-glow tap-bounce">Our Products</a>
+    </div>
+
+    <!-- Scroll cue -->
+    <button class="scroll-cue pulse" aria-label="Scroll down" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Scroll</button>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about section">
+    <div class="wrap">
+      <h2 class="fade-up">Minimal. Modern. Stylish.</h2>
+      <p class="fade-up delay-1">
+        Aurora Boutique curates womenswear with a fashion‑forward sensibility and refined construction.
+        Discover silhouettes that balance structure and ease—quiet luxury for every day and evening.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer section">
+    <div class="wrap footer-grid">
+      <div class="fade-up">
+        <h3>Visit the Catalog</h3>
+        <p>Explore the latest collection across dresses, outerwear, and essentials.</p>
+        <a href="aurora-catalog.html" class="btn ghost link-raise tap-bounce">Open Catalog</a>
+      </div>
+      <div class="fade-up delay-1">
+        <h3>Get in touch</h3>
+        <p>Email: <a class="link-underline" href="mailto:hello@aurora.example">hello@aurora.example</a></p>
+      </div>
+    </div>
+    <p class="tiny">© <span id="y"></span> Aurora Boutique</p>
+  </footer>
+
+  <!-- ===== JS: continuous auto-scroll with user interaction pause/resume ===== -->
+  <script>
+    const track = document.getElementById('track');
+    const slides = Array.from(track.children);
+    slides.forEach(s => track.appendChild(s.cloneNode(true)));
+    track.scrollLeft = 1;
+
+    let isUserInteracting = false;
+    let resumeTimer = null;
+    let speed = 0.45; // adjust global speed here
+    let rafId = null;
+
+    function loop() {
+      if (!isUserInteracting) {
+        track.scrollLeft += speed;
+        const half = track.scrollWidth / 2;
+        if (track.scrollLeft >= half) track.scrollLeft -= half;
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+    rafId = requestAnimationFrame(loop);
+
+    function pauseAndScheduleResume() {
+      isUserInteracting = true;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { isUserInteracting = false; }, 1000);
+    }
+
+    track.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      track.scrollLeft += e.deltaY + e.deltaX;
+      pauseAndScheduleResume();
+    }, { passive: false });
+
+    let isDown = false, startX = 0, startLeft = 0;
+    track.addEventListener('pointerdown', (e) => {
+      isDown = true; startX = e.clientX; startLeft = track.scrollLeft;
+      track.setPointerCapture(e.pointerId);
+      pauseAndScheduleResume();
+      document.body.classList.add('dragging');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      track.scrollLeft = startLeft - dx;
+      pauseAndScheduleResume();
+      const half = track.scrollWidth / 2;
+      if (track.scrollLeft < 0) track.scrollLeft += half;
+      if (track.scrollLeft >= half) track.scrollLeft -= half;
+    });
+    track.addEventListener('pointerup', () => { isDown = false; document.body.classList.remove('dragging'); });
+    track.addEventListener('pointercancel', () => { isDown = false; document.body.classList.remove('dragging'); });
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { track.scrollLeft += 140; pauseAndScheduleResume(); }
+      if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   { track.scrollLeft -= 140; pauseAndScheduleResume(); }
+    });
+
+    // Staggered reveals on scroll
+    const io = new IntersectionObserver((entries)=>{
+      for (const en of entries) if (en.isIntersecting) en.target.classList.add('in');
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+  <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const track = document.getElementById("track");
+        let scrollSpeed = 0.5; // px per frame
+        let isUserScrolling = false;
+        let lastInteraction = Date.now();
+
+        // Duplicate slides for seamless loop
+        track.innerHTML += track.innerHTML;
+
+        function autoScroll() {
+          if (!isUserScrolling && Date.now() - lastInteraction > 1000) {
+            track.scrollLeft += scrollSpeed;
+            if (track.scrollLeft >= track.scrollWidth / 2) {
+              track.scrollLeft = 0;
+            }
+          }
+          requestAnimationFrame(autoScroll);
+        }
+
+        // Detect user scroll interaction
+        track.addEventListener("wheel", () => {
+          isUserScrolling = true;
+          lastInteraction = Date.now();
+          setTimeout(() => isUserScrolling = false, 1000);
+        }, { passive: true });
+
+        track.addEventListener("touchstart", () => {
+          isUserScrolling = true;
+          lastInteraction = Date.now();
+          setTimeout(() => isUserScrolling = false, 1000);
+        });
+
+        autoScroll();
+      });
+    </script>
+
+</body>
+</html>

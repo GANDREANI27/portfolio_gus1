@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voyageur Stays — Luxury Travel Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav">
+  <div class="logo">Voyageur<span>Stays</span></div>
+  <nav>
+    <a href="#destinations">Destinations</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn gold">Book Now</a>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="carousel">
+    <div class="carousel-track">
+      <img src="images/hero-section.png" alt="Luxury Destination" />
+      <img src="images/hero-section2.png" alt="Luxury Destination" />
+      <img src="images/hero-section3.png" alt="Luxury Destination" />
+    </div>
+  </div>
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Your World, Curated</h1>
+    <form class="inquiry-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="text" placeholder="Destination" required />
+      <textarea placeholder="Message"></textarea>
+      <button type="submit" class="btn gold">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== DESTINATIONS GRID ===== -->
+<section id="destinations" class="section destinations">
+  <h2>Our Top Destinations</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="" alt="Destination" />
+      <h3>Destination Name</h3>
+    </div>
+    <div class="card">
+      <img src="" alt="Destination" />
+      <h3>Destination Name</h3>
+    </div>
+    <div class="card">
+      <img src="" alt="Destination" />
+      <h3>Destination Name</h3>
+    </div>
+    <div class="card">
+      <img src="" alt="Destination" />
+      <h3>Destination Name</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESTINATION CAROUSEL ===== -->
+<section class="section destination-carousel">
+  <h2>More to Explore</h2>
+  <div class="carousel">
+    <button class="prev">&#10094;</button>
+    <div class="carousel-track">
+      <img src="" alt="Destination" />
+      <img src="" alt="Destination" />
+      <img src="" alt="Destination" />
+    </div>
+    <button class="next">&#10095;</button>
+  </div>
+</section>
+
+<!-- ===== LUXURY EXPERIENCES ===== -->
+<section id="experiences" class="section experiences">
+  <h2>Exclusive Experiences</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="" alt="Private Villa" />
+      <h3>Private Villas</h3>
+      <p>Secluded stays in the world’s most breathtaking locations.</p>
+    </div>
+    <div class="card">
+      <img src="" alt="Yacht Charter" />
+      <h3>Yacht Charters</h3>
+      <p>Sail in style with bespoke yacht experiences.</p>
+    </div>
+    <div class="card">
+      <img src="" alt="Exclusive Tour" />
+      <h3>Exclusive Tours</h3>
+      <p>Discover hidden gems with private guides.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact" class="footer">
+  <div class="footer-grid">
+    <div>
+      <h4>Contact</h4>
+      <p>Email: info@voyageurstays.com</p>
+      <p>Phone: +33 1 23 45 67 89</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#destinations">Destinations</a><br/>
+      <a href="#experiences">Experiences</a><br/>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Newsletter</h4>
+      <input type="email" placeholder="Your Email" />
+      <button class="btn gold">Subscribe</button>
+    </div>
+    <div>
+      <h4>About Us</h4>
+      <p>Voyageur Stays curates unforgettable luxury travel experiences worldwide.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero Carousel auto-slide
+  const heroTrack = document.querySelector('.hero .carousel-track');
+  let heroIndex = 0;
+  setInterval(() => {
+    heroIndex = (heroIndex + 1) % heroTrack.children.length;
+    heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`;
+  }, 5000);
+
+  // Destination carousel controls
+  const destTrack = document.querySelector('.destination-carousel .carousel-track');
+  const destImgs = destTrack.querySelectorAll('img');
+  let destIndex = 0;
+  function showDestSlide(i) {
+    destIndex = (i + destImgs.length) % destImgs.length;
+    destTrack.style.transform = `translateX(-${destIndex * 100}%)`;
+  }
+  document.querySelector('.destination-carousel .next').onclick = () => showDestSlide(destIndex + 1);
+  document.querySelector('.destination-carousel .prev').onclick = () => showDestSlide(destIndex - 1);
+  setInterval(() => showDestSlide(destIndex + 1), 4000);
+</script>
+
+</body>
+</html>

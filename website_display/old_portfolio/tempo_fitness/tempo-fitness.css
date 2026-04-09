@@ -1,0 +1,212 @@
+body {
+  font-family: 'Barlow', sans-serif;
+  margin: 0;
+  background: #0b0d10;
+  color: white;
+}
+
+/* Navbar */
+.nav {
+  display: flex;
+  justify-content: space-around; /* more even spacing */
+  align-items: center;
+  background: #0b0d10cc;
+  padding: 1rem 2rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  gap: 2rem; /* ensures button isn't hugging the edge */
+}
+.nav nav {
+  display: flex;
+  gap: 1rem; /* equal spacing between links */
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+.logo span { color: #00aaff; }
+.nav a {
+  color: white;
+  margin: 0 0.5rem;
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav a:hover { color: #00aaff; }
+.btn.primary {
+  background: #00aaff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+  transition: transform .2s;
+}
+.btn.primary:hover { transform: scale(1.05); }
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.bg-video, .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.overlay { background: rgba(0,0,0,0.4); }
+.hero-content { position: relative; z-index: 1; }
+.hero-content h1 { font-size: 3rem; color: #00aaff; }
+.hero-content p { font-size: 1.2rem; margin: 1rem 0; }
+.btn.big { font-size: 1.2rem; }
+
+/* Sections */
+.section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+.section h2 {
+  color: #00aaff;
+  margin-bottom: 1rem;
+}
+
+/* Schedule */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+.schedule-grid div {
+  background: #1a1c20;
+  padding: 0.5rem;
+  text-align: center;
+  border-radius: 4px;
+}
+
+/* Trainers */
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 1rem;
+}
+.trainer-card {
+  background: #1a1c20;
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+  transition: transform .3s;
+}
+.trainer-card:hover { transform: translateY(-5px); }
+.trainer-card img {
+  width: 100%;
+  border-radius: 6px;
+  height: 200px;
+  object-fit: cover;
+}
+.socials a {
+  color: #00aaff;
+  margin: 0 0.5rem;
+  text-decoration: none;
+}
+
+/* Gallery */
+.carousel {
+  position: relative;
+  overflow: hidden;
+}
+.carousel-track {
+  display: flex;
+  transition: transform .5s ease;
+}
+.carousel img {
+  min-width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  border: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+.prev { left: 0; }
+.next { right: 0; }
+
+/* Memberships */
+.plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.plan-card {
+  flex: 1;
+  min-width: 200px;
+  background: #1a1c20;
+  padding: 1rem;
+  border-radius: 6px;
+  transition: transform .3s;
+}
+.plan-card:hover { transform: translateY(-5px); }
+.plan-card h3 { color: #00aaff; }
+.price { font-size: 1.5rem; margin: 0.5rem 0; }
+
+/* Footer */
+.footer {
+  background: #1a1c20;
+  padding: 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 1rem;
+}
+iframe {
+  width: 100%;
+  height: 150px;
+  border: none;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+}
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  color: #00aaff;
+}
+.hero-content p {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+.btn.big {
+  font-size: 1.2rem;
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceShield - Blindez vos missions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Specific Landing Page Styles */
+
+        /* Hero */
+        .hero {
+            padding: var(--spacing-xl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Abstract 3D Metaphor (CSS Only) */
+        .hero-visual {
+            position: absolute;
+            right: -5%;
+            top: 40%;
+            /* Moved up from 50% */
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            z-index: 1;
+            /* Placeholder for the 3D shield animation */
+            background: radial-gradient(circle at center, var(--color-blue-glow) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shield-icon {
+            width: 200px;
+            height: 200px;
+            color: var(--color-blue-electric);
+            filter: drop-shadow(0 0 30px var(--color-blue-glow));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: var(--spacing-lg) 0;
+            background-color: var(--color-grey-blue);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+            .problem-card p {
+                color: var(--color-text-muted);
+                font-size: 0.95rem;
+            }
+
+            /* Solution Section */
+            .solution-section {
+                padding: var(--spacing-lg) 0;
+            }
+
+            .timeline {
+                display: flex;
+                justify-content: space-between;
+                margin-top: var(--spacing-lg);
+                position: relative;
+            }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                top: 24px;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: var(--color-grey-blue);
+                z-index: 0;
+            }
+
+            .step {
+                position: relative;
+                z-index: 1;
+                text-align: center;
+                flex: 1;
+                padding: 0 var(--spacing-sm);
+            }
+
+            .step-number {
+                width: 48px;
+                height: 48px;
+                background: var(--color-white);
+                border: 2px solid var(--color-blue-electric);
+                color: var(--color-blue-electric);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                margin: 0 auto var(--spacing-sm);
+                font-family: var(--font-heading);
+                transition: all 0.3s ease;
+            }
+
+            .step:hover .step-number {
+                background: var(--color-blue-electric);
+                color: var(--color-white);
+                box-shadow: 0 0 15px var(--color-blue-glow);
+            }
+
+            /* Mouse Trail Canvas */
+            #trail-canvas {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 9999;
+            }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="trail-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="glass-panel"
+        style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; padding: 1rem 2rem; z-index: 100; display: flex; justify-content: space-between; align-items: center;">
+        <div
+            style="font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; color: var(--color-cobalt-deep); display: flex; align-items: center; gap: 0.5rem;">
+            <i data-lucide="shield-check" style="color: var(--color-blue-electric);"></i>
+            FreelanceShield
+        </div>
+        <div class="flex gap-md items-center">
+            <a href="#problem">Problème</a>
+            <a href="#solution">Solution</a>
+            <a href="blog.html">Blog</a>
+            <a href="app.html" class="btn btn-primary">Créer un contrat</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero container flex items-center">
+        <div class="hero-content fade-in-up">
+            <h1>Votre travail mérite d'être payé. <span class="text-electric">Blindez vos missions.</span></h1>
+            <p>Générez des contrats freelances juridiquement solides en 3 clics. Signature intégrée. Zéro impayé.</p>
+            <div class="flex gap-sm">
+                <a href="app.html" class="btn btn-primary">Créer mon premier contrat blindé</a>
+                <a href="#demo" class="btn btn-secondary">Voir la démo</a>
+            </div>
+        </div>
+        <div class="hero-visual fade-in-up">
+            <i data-lucide="shield" class="shield-icon"></i>
+            <!-- Placeholder for complex 3D animation -->
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem" class="problem-section">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2>Le cauchemar du freelance</h2>
+                <p style="color: var(--color-text-muted);">Vous connaissez ces situations ?</p>
+            </div>
+            <div class="cards-grid">
+                <div class="problem-card fade-in-up">
+                    <i data-lucide="ghost" style="color: #EF4444; width: 32px; height: 32px;"></i>
+                    <h3>Le client fantôme</h3>
+                    <p>Disparaît au moment de payer la facture de solde. Plus de nouvelles, plus d'argent.</p>
+                </div>
+                <div class="problem-card fade-in-up" style="transition-delay: 0.1s;">
+                    <i data-lucide="refresh-cw" style="color: #F59E0B; width: 32px; height: 32px;"></i>
+                    <h3>Le "juste une petite modif"</h3>
+                    <p>Le scope creep infini qui transforme une mission de 3 jours en 3 semaines.</p>
+                </div>
+                <div class="problem-card fade-in-up" style="transition-delay: 0.2s;">
+                    <i data-lucide="calendar-off" style="color: #6366F1; width: 32px; height: 32px;"></i>
+                    <h3>Le paiement à 90 jours</h3>
+                    <p>Votre trésorerie souffre pendant que votre client prend son temps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution" class="solution-section container">
+        <div class="text-center fade-in-up">
+            <h2>La solution en 3 étapes</h2>
+            <p style="color: var(--color-text-muted);">Simple. Rapide. Juridiquement béton.</p>
+        </div>
+        <div class="timeline fade-in-up">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Quiz Intelligent</h3>
+                <p style="font-size: 0.9rem; color: var(--color-text-muted);">Répondez à quelques questions simples sur
+                    votre mission (3 min).</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Génération</h3>
+                <p style="font-size: 0.9rem; color: var(--color-text-muted);">FreelanceShield génère un contrat
+                    sur-mesure instantanément.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Signature</h3>
+                <p style="font-size: 0.9rem; color: var(--color-text-muted);">Envoyez pour signature électronique et
+                    sécurisez votre acompte.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer
+        style="background: var(--color-cobalt-deep); color: var(--color-white); padding: var(--spacing-lg) 0; margin-top: var(--spacing-lg);">
+        <div class="container text-center">
+            <p>&copy; 2025 FreelanceShield. Tous droits réservés.</p>
+        </div>
+        }
+        </style>
+        </head>
+
+        <body>
+
+            <canvas id="trail-canvas"></canvas>
+
+            <!-- Navigation -->
+            <nav class="glass-panel"
+                style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1200px; padding: 1rem 2rem; z-index: 100; display: flex; justify-content: space-between; align-items: center;">
+                <div
+                    style="font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; color: var(--color-cobalt-deep); display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="shield-check" style="color: var(--color-blue-electric);"></i>
+                    FreelanceShield
+                </div>
+                <div class="flex gap-md items-center">
+                    <a href="#problem">Problème</a>
+                    <a href="#solution">Solution</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="app.html" class="btn btn-primary">Créer un contrat</a>
+                </div>
+            </nav>
+
+            <!-- Hero -->
+            <section class="hero container flex items-center">
+                <div class="hero-content fade-in-up">
+                    <h1>Votre travail mérite d'être payé. <span class="text-electric">Blindez vos missions.</span></h1>
+                    <p>Générez des contrats freelances juridiquement solides en 3 clics. Signature intégrée. Zéro
+                        impayé.</p>
+                    <div class="flex gap-sm">
+                        <a href="app.html" class="btn btn-primary">Créer mon premier contrat blindé</a>
+                        <a href="#demo" class="btn btn-secondary">Voir la démo</a>
+                    </div>
+                </div>
+                <div class="hero-visual fade-in-up">
+                    <i data-lucide="shield" class="shield-icon"></i>
+                    <!-- Placeholder for complex 3D animation -->
+                </div>
+            </section>
+
+            <!-- Problem -->
+            <section id="problem" class="problem-section">
+                <div class="container">
+                    <div class="text-center fade-in-up">
+                        <h2>Le cauchemar du freelance</h2>
+                        <p style="color: var(--color-text-muted);">Vous connaissez ces situations ?</p>
+                    </div>
+                    <div class="cards-grid">
+                        <div class="problem-card fade-in-up">
+                            <i data-lucide="ghost" style="color: #EF4444; width: 32px; height: 32px;"></i>
+                            <h3>Le client fantôme</h3>
+                            <p>Disparaît au moment de payer la facture de solde. Plus de nouvelles, plus d'argent.</p>
+                        </div>
+                        <div class="problem-card fade-in-up" style="transition-delay: 0.1s;">
+                            <i data-lucide="refresh-cw" style="color: #F59E0B; width: 32px; height: 32px;"></i>
+                            <h3>Le "juste une petite modif"</h3>
+                            <p>Le scope creep infini qui transforme une mission de 3 jours en 3 semaines.</p>
+                        </div>
+                        <div class="problem-card fade-in-up" style="transition-delay: 0.2s;">
+                            <i data-lucide="calendar-off" style="color: #6366F1; width: 32px; height: 32px;"></i>
+                            <h3>Le paiement à 90 jours</h3>
+                            <p>Votre trésorerie souffre pendant que votre client prend son temps.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solution -->
+            <section id="solution" class="solution-section container">
+                <div class="text-center fade-in-up">
+                    <h2>La solution en 3 étapes</h2>
+                    <p style="color: var(--color-text-muted);">Simple. Rapide. Juridiquement béton.</p>
+                </div>
+                <div class="timeline fade-in-up">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Quiz Intelligent</h3>
+                        <p style="font-size: 0.9rem; color: var(--color-text-muted);">Répondez à quelques questions
+                            simples sur
+                            votre mission (3 min).</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Génération</h3>
+                        <p style="font-size: 0.9rem; color: var(--color-text-muted);">FreelanceShield génère un contrat
+                            sur-mesure instantanément.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Signature</h3>
+                        <p style="font-size: 0.9rem; color: var(--color-text-muted);">Envoyez pour signature
+                            électronique et
+                            sécurisez votre acompte.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer
+                style="background: var(--color-cobalt-deep); color: var(--color-white); padding: var(--spacing-lg) 0; margin-top: var(--spacing-lg);">
+                <div class="container text-center">
+                    <p>&copy; 2025 FreelanceShield. Tous droits réservés.</p>
+                </div>
+            </footer>
+
+            <script>
+                lucide.createIcons();
+            </script>
+            <script src="js/mouse-trail.js"></script>
+            <script src="js/animations.js"></script>
+            <script src="js/spotlight.js"></script>
+        </body>
+
+</html>

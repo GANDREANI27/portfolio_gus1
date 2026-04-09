@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iSave – Association de secourisme IÉSEG Lille</title>
+  <meta name="description" content="iSave, association de secourisme de l’IÉSEG Lille : Safe Zone, prévention, conférences et visibilité partenaires." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <img src="ISAVE-2.png" alt="Logo iSave" class="brand-logo" />
+        <span class="brand-name">iSave</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Ouvrir le menu" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#apropos">À propos</a>
+        <a href="#evenements">Événements</a>
+        <a href="#sponsor">Devenir sponsor</a>
+        <a href="#galerie">Galerie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO (FULLSCREEN CAROUSEL) ===== -->
+    <section id="hero" class="section hero">
+      <div class="hero-bg" id="heroBg" aria-label="Carrousel d’images plein écran"></div>
+
+      <!-- Masque et contenu -->
+      <div class="hero-content">
+        <!-- Barre bas — slogan à gauche, CTA à droite -->
+        <div class="hero-bottom">
+          <p class="hero-slogan">
+            L’asso de secourisme d’IÉSEG Lille — <b>Former, Sensibiliser et Sécuriser</b>
+          </p>
+          <a class="btn btn-primary" href="#sponsor">Devenir sponsor</a>
+        </div>
+      </div>
+
+      <div class="scroll-cue">Faites défiler</div>
+    </section>
+
+    <!-- ===== A PROPOS ===== -->
+    <section id="apropos" class="section section-content">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2">À propos de iSave</h2>
+          <p class="lead">
+            iSave est l’association de secourisme de l’IÉSEG Lille. Composée d’étudiants formés au PSC1, notre mission est simple :
+            <strong>former, sensibiliser et sécuriser</strong> la vie associative du campus. Présents sur les événements étudiants les plus festifs,
+            nous assurons la <strong>Safe Zone</strong>, un espace dédié au bien-être et à la sécurité des participants.
+            Au-delà de la prévention, iSave organise aussi des <strong>formations, afterworks et conférences</strong> pour diffuser les bons
+            réflexes de secours et promouvoir une culture de la bienveillance.
+          </p>
+        </div>
+
+        <!-- Cartes piliers pour “remplir” élégamment -->
+        <div class="pillars reveal">
+          <article class="card">
+            <div class="card-ico">🛟</div>
+            <h3>Safe Zone</h3>
+            <p>Espace d’accueil et d’accompagnement pendant les événements étudiants pour garantir le bien-être de tous.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">📚</div>
+            <h3>Sensibilisation</h3>
+            <p>Diffusion des bons réflexes et culture du care : alcool, malaise, gestion du stress et premiers gestes.</p>
+          </article>
+          <article class="card">
+            <div class="card-ico">⛑️</div>
+            <h3>Formation</h3>
+            <p>Étudiants majoritairement <strong>PSC1</strong>, transmissions de gestes qui sauvent via ateliers et conférences.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVENEMENT (Conférence) ===== -->
+    <section id="evenements" class="section section-accent">
+      <div class="container event">
+        <div class="event-text reveal">
+          <h2 class="h2">Conférence SAUV Life</h2>
+          <p class="event-desc">
+            Présentation de l’appli <strong>SAUV Life</strong> par un médecin du <strong>SAMU de Paris</strong>,
+            professeur à <strong>Necker</strong> et co-fondateur de la plateforme.
+          </p>
+          <ul class="event-infos">
+            <li>📅 <b>13 novembre</b></li>
+            <li>📍 Salle <b>B050</b>, IÉSEG Lille</li>
+            <li>📲 Inscriptions & détails sur notre Instagram</li>
+          </ul>
+
+          <div class="event-speaker">
+            <div class="avatar">👨‍⚕️</div>
+            <div>
+              <div class="speaker-name">Intervenant invité</div>
+              <div class="speaker-sub">Médecin SAMU Paris • Prof. Necker • Co-fondateur SAUV Life</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-visual" role="img" aria-label="Visuel conférence">
+          <!-- Image de fond via CSS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SPONSORS ===== -->
+    <section id="sponsor" class="section section-content">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2 class="h2">Devenir sponsor</h2>
+          <p class="lead">
+            Associez votre marque à une démarche responsable et au cœur de la vie étudiante lilloise.
+            Avec plus de <strong>2300 abonnés sur Instagram</strong> et une <strong>présence sur les événements majeurs</strong> de l’IÉSEG,
+            nos bénévoles offrent une visibilité authentique et engagée.
+          </p>
+        </div>
+
+        <!-- Avantages en grille pour densifier -->
+        <div class="benefits reveal">
+          <div class="benefit"><span>🎯</span><b>Audience ciblée</b><br>Étudiants IÉSEG + associations.</div>
+          <div class="benefit"><span>👀</span><b>Visibilité terrain</b><br>Présence sur événements où nous staffons.</div>
+          <div class="benefit"><span>❤️</span><b>Valeurs fortes</b><br>Prévention, bienveillance, sécurité.</div>
+          <div class="benefit"><span>📣</span><b>Social first</b><br>Activations et relais sur Instagram.</div>
+        </div>
+
+        <!-- Badges métriques / signaux -->
+        <div class="badges">
+          <div class="badge">+2300 <span>abonnés IG</span></div>
+          <div class="badge">Safe Zone <span>sur événements</span></div>
+          <div class="badge">Équipe <span>formée PSC1</span></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="https://instagram.com/" target="_blank" rel="noopener">Nous contacter sur Instagram</a>
+        </div>
+
+        <!-- Emplacements logos -->
+        <div class="partners">
+          <div class="partner placeholder">Votre logo ici</div>
+          <div class="partner placeholder">Votre logo ici</div>
+          <div class="partner placeholder">Votre logo ici</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALERIE ===== -->
+    <section id="galerie" class="section section-content">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2">Galerie</h2>
+          <p class="muted">Afterwork & actions de prévention — ajoutez vos nouvelles photos au fil de l’année.</p>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <figure><img src="IMG_1900.jpeg" alt="Soirée 1" /></figure>
+          <figure class="tall"><img src="IMG_1911.jpeg" alt="Soirée 2" /></figure>
+          <figure><img src="IMG_2018.jpeg" alt="Prévention 1" /></figure>
+          <figure><img src="IMG_2022.jpeg" alt="Prévention 2" /></figure>
+          <figure class="wide"><img src="IMG_2023.jpeg" alt="Équipe iSave" /></figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="ISAVE-2.png" alt="Logo iSave" class="footer-logo" />
+        <div>
+          <div class="footer-name">iSave</div>
+          <div class="footer-sub">Association de secourisme de l’IÉSEG Lille</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="footer-link">Instagram</a>
+        <span class="footer-credit">Fait par <strong>Gustave Andreani</strong></span>
+        <span class="footer-copy">© 2025 iSave</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Mobile nav
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      navToggle.classList.toggle('open');
+    });
+
+    // Navbar solide après la hero
+    const navbar = document.getElementById('navbar');
+    const hero = document.getElementById('hero');
+    const obs = new IntersectionObserver(([e]) => {
+      navbar.classList.toggle('solid', !e.isIntersecting);
+    }, {threshold: 0.1});
+    obs.observe(hero);
+
+    // Hero carousel (3s, boucle)
+    const heroBg = document.getElementById('heroBg');
+    const slides = [
+      'IMG_1900.jpeg',
+      'IMG_1911.jpeg',
+      'IMG_2018.jpeg',
+      'IMG_2022.jpeg',
+      'IMG_2023.jpeg'
+    ];
+    let current = 0;
+    function setSlide(i){
+      heroBg.style.setProperty('--hero-bg-url', `url('${slides[i]}')`);
+      heroBg.classList.remove('fade-in');
+      void heroBg.offsetWidth; // reset animation
+      heroBg.classList.add('fade-in');
+    }
+    setSlide(current);
+    setInterval(() => {
+      current = (current + 1) % slides.length;
+      setSlide(current);
+    }, 3000);
+
+    // Reveal on scroll (pour dynamiser les sections)
+    const revealEls = document.querySelectorAll('.reveal');
+    const revObs = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          ent.target.classList.add('in');
+          revObs.unobserve(ent.target);
+        }
+      });
+    }, {threshold: 0.15});
+    revealEls.forEach(el=>revObs.observe(el));
+
+    // Smooth scroll (sans snap forcé)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({behavior: 'smooth', block: 'start'});
+          navLinks.classList.remove('open');
+          navToggle.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

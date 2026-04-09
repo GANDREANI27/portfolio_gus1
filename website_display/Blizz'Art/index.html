@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blizz’Art – BDA IESEG Lille</title>
+  <meta name="description" content="Blizz’Art, Bureau des Arts IESEG Lille : événements, pôles, partenaires, galerie." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo">
+      <!-- Remplace par un <img src="assets/logo.svg"> si tu veux -->
+      <span class="logo-word">BLIZZ</span><span class="logo-word accent">’ART</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <a href="#" class="brand">
+      <span class="brand-mark">BLIZZ’ART</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#associations">L’asso</a>
+      <a href="#poles">Pôles</a>
+      <a href="#events">Nos événements</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#contact" class="btn-nav">Devenir sponsor</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu"><span></span></button>
+  </header>
+
+  <!-- Hero (videos carousel) -->
+  <section class="hero" aria-label="Hero Blizz’Art">
+    <div class="hero-video-stack">
+      <!-- Remplace les src par tes vidéos. L’ordre = carrousel -->
+      <video class="hero-vid active" src="IMG_4984.mp4" autoplay muted playsinline loop></video>
+      <video class="hero-vid" src="IMG_9765.mov" autoplay muted playsinline loop></video>
+      <video class="hero-vid" src="IMG_9835.mov" autoplay muted playsinline loop></video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <h1 class="title">Blizz’Art</h1>
+      <p class="subtitle">Le Bureau des Arts – IESEG Lille</p>
+      <div class="hero-ctas">
+        <a href="mailto:sponsor@blizzart.fr" class="btn primary">Devenir sponsor</a>
+        <a href="#events" class="btn ghost" data-scroll-to-next>Notre prochain événement</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Présentation -->
+  <section id="associations" class="section section-alt">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">L’association</h2>
+          <p class="lead">Blizz’Art est le Bureau des Arts de l’IESEG Lille. Nous imaginons, produisons et faisons vivre des événements artistiques qui rassemblent le campus.</p>
+        </div>
+        <div class="card glass reveal">
+          <h3>Notre mission</h3>
+          <p>Créer des expériences <strong>artistiques</strong> & <strong>étudiantes</strong> — inclusives, créatives et mémorables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pôles (timeline parallax) -->
+  <section id="poles" class="section">
+    <div class="container">
+      <h2 class="section-title">Nos pôles</h2>
+
+      <div class="timeline">
+        <div class="timeline-track"></div>
+
+        <article class="tl-item" data-parallax data-speed="0.15">
+          <h3 class="tl-title">Pôle Évent</h3>
+          <p class="tl-text">Planifie, organise et produit nos événements. Du concept à la scène.</p>
+        </article>
+
+        <article class="tl-item" data-parallax data-speed="0.25">
+          <h3 class="tl-title">Pôle Sponsor</h3>
+          <p class="tl-text">Développe les partenariats pour financer et amplifier nos projets.</p>
+        </article>
+
+        <article class="tl-item" data-parallax data-speed="0.35">
+          <h3 class="tl-title">Pôle Com</h3>
+          <p class="tl-text">Fait rayonner nos événements : branding, réseaux, contenu & vente.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Événements -->
+  <section id="events" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Nos événements</h2>
+      </div>
+
+      <div class="events-grid">
+        <!-- Carte “prochain événement” mise en avant -->
+        <article class="event-card highlight" id="next-event">
+          <div class="event-badge">Prochain</div>
+          <h3>Open Peinture</h3>
+          <p class="muted">20 Octobre</p>
+          <p>Venez apprendre a peindre avec nos artistes</p>
+          <!-- Compte à rebours optionnel quand tu auras la date -->
+          <div class="countdown" data-deadline=""></div>
+        </article>
+
+        <!-- Exemples d’events passés / placeholders -->
+        <article class="event-card">
+          <h3>Open Air - Main S1</h3>
+          <p class="muted">6 Novembre</p>
+          <p>Notre temps fort du semestre : installations, concert et fun</p>
+        </article>
+
+        <article class="event-card">
+          <h3>IESEG Got Talent</h3>
+          <p class="muted">10 Novembre</p>
+          <p>Scène ouverte : viens montrer ton talent aux autres etudiants</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors / Impact -->
+  <section id="sponsors" class="section">
+    <div class="container">
+      <h2 class="section-title">Sponsors & Impact</h2>
+
+      <div class="kpis">
+        <div class="kpi reveal">
+          <div class="kpi-value">+3 500</div>
+          <div class="kpi-label">Étudiants touchés sur Instagram</div>
+        </div>
+        <div class="kpi reveal">
+          <div class="kpi-value">~5 000</div>
+          <div class="kpi-label">Étudiants exposés sur le campus</div>
+        </div>
+      </div>
+
+      <div class="sponsor-cta">
+        <p>Intéressé pour devenir partenaire de nos événements ?</p>
+        <a id="contact" href="https://www.instagram.com/les_blizzarts" class="btn primary large">Devenir sponsor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Fait par <strong>Gustave Andreani - Blizz’Art</strong> — IESEG Lille</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
